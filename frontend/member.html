@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My screen · Work Tracker</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+  <script src="common.js"></script>
+  <script defer src="https://unpkg.com/alpinejs@3.14.8/dist/cdn.min.js"></script>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="brand">🗂️ Work Tracker</div>
+    <div class="who">
+      <span class="badge">🔗 Personal link</span>
+      <a class="btn-ghost" href="index.html">↺ Switch role</a>
+    </div>
+  </nav>
+  <main class="wrap" id="app">
+    <p class="loading">Loading…</p>
+  </main>
+
+  <script>
+    // Read ?token=... and ask Strapi for that person's screen fragment.
+    const token = new URLSearchParams(location.search).get('token');
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!token) {
+        document.getElementById('app').innerHTML =
+          '<div class="card muted">No token in the link.</div>';
+        return;
+      }
+      htmx.ajax('GET', '/api/app/fragments/member/' + encodeURIComponent(token), {
+        target: '#app',
+        swap: 'innerHTML',
+      });
+    });
+  </script>
+</body>
+</html>

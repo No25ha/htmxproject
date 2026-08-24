@@ -1,0 +1,48 @@
+{
+  "kind": "collectionType",
+  "collectionName": "members",
+  "info": {
+    "singularName": "member",
+    "pluralName": "members",
+    "displayName": "Member",
+    "description": "A person in a company: owner, team leader, or employee"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "email": {
+      "type": "email"
+    },
+    "roleType": {
+      "type": "enumeration",
+      "enum": ["owner", "team-leader", "employee"],
+      "required": true
+    },
+    "token": {
+      "type": "string",
+      "unique": true
+    },
+    "company": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::company.company",
+      "inversedBy": "members"
+    },
+    "manager": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::member.member"
+    },
+    "workLogs": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::work-log.work-log",
+      "mappedBy": "member"
+    }
+  }
+}
